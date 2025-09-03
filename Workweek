@@ -1,0 +1,17 @@
+function WW {
+    # Get the current date
+    $date = Get-Date
+
+    # Use ISO 8601 week numbering, which is commonly used for work weeks
+    # [System.Globalization.CultureInfo]::InvariantCulture.Calendar.GetWeekOfYear method with CalendarWeekRule.FirstFourDayWeek 
+    # and DayOfWeek.Monday returns ISO 8601 week number
+
+    $calendar = [System.Globalization.CultureInfo]::InvariantCulture.Calendar
+    $calendarWeekRule = [System.Globalization.CalendarWeekRule]::FirstFourDayWeek
+    $firstDayOfWeek = [System.DayOfWeek]::Monday
+
+    $weekNumber = $calendar.GetWeekOfYear($date, $calendarWeekRule, $firstDayOfWeek)
+
+    # Output format: WWxx
+    Write-Output ("WW{0}" -f $weekNumber)
+}
